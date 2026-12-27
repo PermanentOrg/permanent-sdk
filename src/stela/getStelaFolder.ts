@@ -1,3 +1,4 @@
+import { HttpResponseError } from "../errors";
 import { makeStelaApiCall, typedJsonParse } from "../utils";
 import {
 	generateIsItems,
@@ -5,6 +6,8 @@ import {
 	type ClientConfiguration,
 	type StelaFolder,
 } from "../types";
+
+const NOT_FOUND_STATUS_CODE = 404;
 
 export const getStelaFolder = async (
 	clientConfiguration: ClientConfiguration,
@@ -28,7 +31,7 @@ export const getStelaFolder = async (
 	 * necessary by the rule itself: https://typescript-eslint.io/rules/no-unnecessary-condition/#possibly-undefined-indexed-access
 	 */
 	if (item === undefined) {
-		throw new Error("Folder not found");
+		throw new HttpResponseError(NOT_FOUND_STATUS_CODE, "Folder not found");
 	}
 	return item;
 };

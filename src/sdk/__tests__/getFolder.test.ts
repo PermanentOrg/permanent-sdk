@@ -1,6 +1,7 @@
 import path from "node:path";
 import nock from "nock";
 import { getFolder } from "..";
+import { HttpResponseError } from "../../errors";
 
 describe("getFolder", () => {
 	it("should return a Folder", async () => {
@@ -70,7 +71,7 @@ describe("getFolder", () => {
 		expect(folder).toMatchSnapshot();
 	});
 
-	it("should throw an error if stela does not return the folder", async () => {
+	it("should throw a 404 if Stela does not return the folder", async () => {
 		const folderPage = nock("https://api.permanent.local")
 			.get("/api/v2/folder")
 			.query({
@@ -93,7 +94,11 @@ describe("getFolder", () => {
 				folderId: 7457,
 			},
 		);
-		await expect(call).rejects.toThrow();
+		await expect(call).rejects.toThrow(HttpResponseError);
+		await expect(call).rejects.toMatchObject({
+			statusCode: 404,
+			message: "Folder not found",
+		});
 		expect(folderPage.isDone()).toBe(true);
 	});
 });
