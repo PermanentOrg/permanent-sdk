@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Running the test suite no longer prints ts-jest warnings about the hybrid module kind.
+
 ### Changed
 
 - BREAKING CHANGE: Dropped support for Node 20.
