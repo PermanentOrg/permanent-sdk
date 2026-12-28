@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - BREAKING CHANGE: Dropped support for Node 20.
 
+### Fixed
+
+- Configure Jest's TypeScript transforms for isolated modules, eliminating the hybrid module warnings.
+
 ## [0.10.1] - 2025-06-02
 
 ### Added
