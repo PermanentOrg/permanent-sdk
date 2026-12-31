@@ -49,4 +49,22 @@ describe("typedJsonParse", () => {
 		const jsonString = JSON.stringify(miss);
 		expect(() => typedJsonParse(jsonString, isTarget)).toThrow(ValidationError);
 	});
+	it("should identify a missing required property", () => {
+		expect(() => typedJsonParse("{}", isTarget)).toThrow(
+			"Invalid JSON object structure: data must have required property 'foo'",
+		);
+	});
+	it("should include the path and reason for a nested validation failure", () => {
+		const jsonString = JSON.stringify({ foo: "hello", bar: { baz: "oops" } });
+		expect(() => typedJsonParse(jsonString, isTarget)).toThrow(
+			"Invalid JSON object structure: data/bar/baz must be integer",
+		);
+	});
+	it("should use a generic message when the type guard provides no errors", () => {
+		const isString = (input: unknown): input is string =>
+			typeof input === "string";
+		expect(() => typedJsonParse("42", isString)).toThrow(
+			/^Invalid JSON object structure$/,
+		);
+	});
 });
