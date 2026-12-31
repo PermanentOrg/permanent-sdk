@@ -1,6 +1,6 @@
-export interface Account {
+import type { BaseModel } from "./BaseModel";
+
+export interface Account extends BaseModel {
 	id: number;
 	isSftpDeletionEnabled: boolean;
-	readonly createdAt: Date;
-	readonly updatedAt: Date;
 }

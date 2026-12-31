@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The SDK exports a `BaseModel` interface for the read-only timestamps shared by accounts, archives, archive records, files, folders and share links.
+
 ### Changed
 
 - BREAKING CHANGE: Dropped support for Node 20.
