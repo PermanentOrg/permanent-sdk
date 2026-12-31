@@ -1,4 +1,5 @@
 import { ValidationError } from "../errors";
+import { ajv } from "./ajv";
 import type { ValidateFunction } from "ajv";
 
 export const typedJsonParse = <T>(
@@ -10,9 +11,13 @@ export const typedJsonParse = <T>(
 		return value;
 	}
 
+	const errors = typeguard.errors ?? [];
+	const hasErrors = Boolean(errors.length);
 	throw new ValidationError(
-		`Invalid JSON object structure when validated by '${typeguard.name}'`,
-		typeguard.errors ?? [],
+		hasErrors
+			? `Invalid JSON object structure: ${ajv.errorsText(errors)}`
+			: "Invalid JSON object structure",
+		errors,
 		value,
 	);
 };
