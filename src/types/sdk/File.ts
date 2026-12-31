@@ -1,6 +1,7 @@
 import type { DerivativeType } from "./DerivativeType";
+import type { BaseModel } from "./BaseModel";
 
-export interface File {
+export interface File extends BaseModel {
 	id: number;
 	size: number;
 	contentType: string;
@@ -8,6 +9,4 @@ export interface File {
 	readonly fileUrl: string;
 	readonly downloadUrl: string;
 	readonly checksum: string;
-	readonly createdAt: Date;
-	readonly updatedAt: Date;
 }

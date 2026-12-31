@@ -16,6 +16,18 @@ Each function provided by this SDK takes a `ClientConfiguration` object:
 Permanent's `/api/auth/login` endpoint. `baseUrl` is optional, with the default value of `https://permanent.org/api`.
 Setting `baseUrl` and `stelaBaseUrl` is only necessary when testing the SDK against one of Permanent's test environments.
 
+## Shared timestamps
+
+`Account`, `Archive`, `ArchiveRecord`, `File`, `Folder`, and `ShareLink` extend `BaseModel`.
+Import this type from `@permanentorg/sdk` when a function only needs a model's timestamps.
+
+```ts
+interface BaseModel {
+	readonly createdAt: Date;
+	readonly updatedAt: Date;
+}
+```
+
 ## Account
 
 ### Models

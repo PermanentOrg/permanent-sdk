@@ -1,7 +1,8 @@
 import type { Status } from "./Status";
 import type { AccessRole } from "./AccessRole";
+import type { BaseModel } from "./BaseModel";
 
-export interface ShareLink {
+export interface ShareLink extends BaseModel {
 	readonly id: number;
 	readonly sharedFileSystemItemId: number;
 	readonly url: string;
@@ -14,6 +15,4 @@ export interface ShareLink {
 	defaultAccessRole?: AccessRole;
 	expiresAt?: Date;
 	readonly status: Status;
-	readonly createdAt: Date;
-	readonly updatedAt: Date;
 }

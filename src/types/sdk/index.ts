@@ -3,6 +3,7 @@ export * from "./Account";
 export * from "./Archive";
 export * from "./ArchiveRecord";
 export * from "./ArchiveRecordType";
+export type { BaseModel } from "./BaseModel";
 export * from "./ClientConfiguration";
 export * from "./DerivativeType";
 export * from "./File";

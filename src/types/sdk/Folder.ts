@@ -1,6 +1,7 @@
 import type { ArchiveRecord } from "./ArchiveRecord";
+import type { BaseModel } from "./BaseModel";
 
-export interface Folder {
+export interface Folder extends BaseModel {
 	id: number;
 	fileSystemId: number;
 	name: string;
@@ -9,6 +10,4 @@ export interface Folder {
 	readonly fileSystemCompatibleName: string;
 	readonly folders: Folder[];
 	readonly archiveRecords: ArchiveRecord[];
-	readonly createdAt: Date;
-	readonly updatedAt: Date;
 }
